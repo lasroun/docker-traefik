@@ -1,0 +1,32 @@
+services:
+  mongo:
+    image: mongo:latest
+    container_name: example-api-mongo-dev
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - backend
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: example-api:dev
+    container_name: example-api-dev
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "4000:4000"
+    networks:
+      - backend
+    depends_on:
+      - mongo
+
+volumes:
+  mongo-data:
+
+networks:
+  backend:
+    driver: bridge

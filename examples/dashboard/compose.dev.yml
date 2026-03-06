@@ -1,0 +1,11 @@
+services:
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: example-dashboard
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "3001:3000"
